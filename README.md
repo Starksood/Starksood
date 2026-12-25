@@ -26,7 +26,7 @@ Threat Intel Automation @ FOA Israel · B.S. Cybersecurity @ Wayne State College
 
 ### Executive Overview
 
-Threat Intelligence Analyst (Automation & AI) at **FOA Israel** with 4 years of production Python data pipeline engineering at **CIM** and open-source work spanning AI safety, verifiable memory, and cryptographic custody. My engineering focuses on **human-in-the-loop triage and escalation workflows**, reproducible benchmarking, and tamper-evident systems that stay reliable under adversarial input.
+Threat Intelligence Analyst (Automation & AI) at **FOA Israel** with 4 years of production Python data pipeline engineering at **Canadian Institute of Mining, Metallurgy and Petroleum** and open-source work spanning AI safety, verifiable memory, and cryptographic custody. My engineering focuses on **human-in-the-loop triage and escalation workflows**, reproducible benchmarking, and tamper-evident systems that stay reliable under adversarial input.
 
 1. **Threat Intelligence Automation & Triage:** Engineering automated ingestion, signal deduplication, enrichment, and AI-assisted triage workflows supporting OPSEC-disciplined analysis at FOA Israel.
 2. **Calibrated Refusal & Adversarial Premise Resistance:** Steering 70B+ open-weight LLMs to abstain on ungrounded prompts instead of fabricating plausible misinformation (**Smolder**).
