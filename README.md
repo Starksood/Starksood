@@ -3,7 +3,7 @@
 # Sanyam Sood
 ### AI Threat Intelligence & Trust & Safety Engineer · Automation, OSINT & Adversarial Analysis
 
-Threat Intel Automation @ FOA Israel · B.S. Cybersecurity @ Wayne State College · Open-Source AI Safety & Custody Systems
+Threat Intel Automation @ FOA Israel · B.S. Networking & Cybersecurity @ Wayne State College · Open-Source AI Safety & Custody Systems
 
 *I build automated data and OSINT pipelines, calibrated open-weight LLM safeguards, semantic contradiction engines, and cryptographically verifiable evidence stores for threat tracking and AI misuse prevention.*
 
@@ -26,9 +26,9 @@ Threat Intel Automation @ FOA Israel · B.S. Cybersecurity @ Wayne State College
 
 ### Executive Overview
 
-Threat Intelligence Analyst (Automation & AI) at **FOA Israel** with 4 years of production Python data pipeline engineering at **Canadian Institute of Mining, Metallurgy and Petroleum** and open-source work spanning AI safety, verifiable memory, and cryptographic custody. My engineering focuses on **human-in-the-loop triage and escalation workflows**, reproducible benchmarking, and tamper-evident systems that stay reliable under adversarial input.
+Threat Intelligence Analyst (Automation & AI) at **FOA Israel** with 4+ years of production Python data pipeline and quantitative analytics experience, plus open-source work spanning AI safety, verifiable memory, and cryptographic custody. My engineering focuses on **human-in-the-loop triage and escalation workflows**, reproducible benchmarking, and tamper-evident systems that hold up under adversarial input.
 
-1. **Threat Intelligence Automation & Triage:** Engineering automated ingestion, signal deduplication, enrichment, and AI-assisted triage workflows supporting OPSEC-disciplined analysis at FOA Israel.
+1. **Threat Intelligence Automation & Triage:** Engineering automated open-source collection, data enrichment, indicator triage, source validation, and structured risk-assessment workflows at FOA Israel.
 2. **Calibrated Refusal & Adversarial Premise Resistance:** Steering 70B+ open-weight LLMs to abstain on ungrounded prompts instead of fabricating plausible misinformation (**Smolder**).
 3. **High-Precision Contradiction & Policy/Claim Verification:** Two-stage noise filtering and bidirectional cross-encoder NLI with verbatim byte-range receipts (**Rani**).
 4. **Deterministic Agent Memory, Provenance & Verifiable Erasure:** Zero-dependency Python substrates defending against memory poisoning while proving selective deletion (**Fireweed MCP**, **Ember**).
@@ -89,6 +89,7 @@ git clone https://github.com/Starksood/rani.git && cd rani && pip install -e .
 [![Absent-Answer Refusal](https://img.shields.io/badge/absent--answer%20refusal-96.1%25-047857?style=flat-square)](https://github.com/Starksood/fireweed-mcp)
 [![Core Deps](https://img.shields.io/badge/deps-0%20(stdlib)-334155?style=flat-square)](https://github.com/Starksood/fireweed-mcp)
 [![Preprint](https://img.shields.io/badge/aiXiv-260709.000003-0F172A?style=flat-square)](https://aixiv.science/abs/aixiv.260709.000003)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21278301-334155?style=flat-square)](https://doi.org/10.5281/zenodo.21278301)
 
 Enforces *the model proposes, deterministic code decides* across the **Model Context Protocol (MCP)**. Prevents untrusted agent outputs from poisoning persistent memory: a zero-dependency Python gate validates every proposed claim against cited source byte offsets before commit and issues tamper-evident Merkle receipts.
 
@@ -127,10 +128,10 @@ pip install ember-custody
 
 ### CIM Enterprise Pipelines
 *Production Data Engineering & Scheduled Automation*
-![Pipelines](https://img.shields.io/badge/production-12%20pipelines-1D4ED8?style=flat-square) ![Tenure](https://img.shields.io/badge/uptime-4%20years-334155?style=flat-square)
+![Pipelines](https://img.shields.io/badge/production-12%2B%20pipelines-1D4ED8?style=flat-square) ![Tenure](https://img.shields.io/badge/uptime-4%2B%20years-334155?style=flat-square)
 
-* Maintained **12 scheduled Python pipelines** running weekly and monthly audits across GA4, Google Search Console, and PageSpeed APIs.
-* Built asynchronous crawlers auditing link integrity, orphan pages, and remediation queues with automated CI/CD reporting via GitHub Actions.
+* Engineered **12+ scheduled Python pipelines** running recurring audits and executive reporting across GA4, Google Search Console, and PageSpeed APIs.
+* Built asynchronous crawlers auditing link equity, orphan pages, and prioritized remediation queues via GitHub Actions.
 * **Stack:** `Python 3.11` · `asyncio` · `Playwright` · `pandas` · `SQL` · `GitHub Actions`
 
 </td>
@@ -180,9 +181,9 @@ pip install ember-custody
 <td width="50%" valign="top">
 
 ### Threat Intel, OSINT & Data Pipelines
-* **Languages & Data:** Python (`3.9–3.13`), SQL, TypeScript, JavaScript, `pandas`
-* **Collection & Async:** `asyncio`, Playwright, `aiohttp`, BeautifulSoup
-* **Storage & CI/CD:** PostgreSQL (Neon), Redis, SQLite / Cloudflare D1, GitHub Actions
+* **Languages & Analytics:** Python (`3.9–3.13`), SQL, R, TypeScript, JavaScript, `pandas`
+* **Collection & ETL:** `asyncio`, Playwright, `aiohttp`, BeautifulSoup, REST APIs
+* **Storage & CI/CD:** PostgreSQL (Neon), Redis, SQLite / Cloudflare D1, Git, GitHub Actions
 
 ### Applied Cryptography, Custody & Protocols
 * **Primitives:** Ed25519, SHA-256 Merkle trees (`RFC 6962`), AES-256-GCM, HMAC, salted digests
@@ -197,9 +198,9 @@ pip install ember-custody
 * **Fine-Tuning & NLI:** `PEFT / LoRA`, `Unsloth`, `safetensors`, DeBERTa-v3 cross-encoders
 * **Benchmarks & Compute:** `LightEval`, TruthfulQA, SimpleQA, Open Terms Archive, A100-80GB / MPS
 
-### Security, Forensics & Testing
-* **Security Tooling:** `mitmproxy`, HAR / Burp XML / OpenAPI / OIDC parsing, BOLA/IDOR differential checks, PTES reporting
-* **Frameworks & Cloud:** FastAPI, SQLAlchemy 2.x, Drizzle ORM, Docker, Cloudflare Workers, Modal
+### Security, Networking & Testing
+* **Security & Forensics:** `mitmproxy`, Wireshark, HAR / Burp XML / OpenAPI / OIDC parsing, BOLA/IDOR differential checks, OWASP research, PTES reporting
+* **Systems & Cloud:** Linux, TCP/IP, DNS, FastAPI, SQLAlchemy 2.x, Drizzle ORM, Docker, Cloudflare Workers, Modal
 * **Verification:** `pytest`, Hypothesis property testing, offline stdlib verifiers
 
 </td>
@@ -216,35 +217,44 @@ pip install ember-custody
 
 ### Experience
 
-**Threat Intelligence Analyst (Automation & AI)**  
-*FOA Israel* · `Present`
-* Designs automated ingestion, normalization, and signal-deduplication pipelines for open-source threat intelligence, reducing manual noise prior to analyst escalation.
-* Builds AI-assisted triage and enrichment workflows with human-in-the-loop review, structured evidence handling, and OPSEC-disciplined reporting.
+**Threat Intelligence Analyst (Automation & AI)** · *Part-Time, Remote*  
+*FOA Israel (Ramat Gan, Israel)* · `Present`
+* Spearheads AI and automation initiatives for open-source threat intelligence collection, data enrichment, and analyst reporting workflows.
+* Executes OSINT monitoring, indicator triage, source validation, and structured risk assessments with OPSEC-disciplined human-in-the-loop review.
 
 **Digital Marketing & Web Optimization Specialist**  
-*Canadian Institute of Mining, Metallurgy and Petroleum (CIM)* · `2022 – Present (4 yrs)`
-* Maintained **12 scheduled Python data pipelines** for asynchronous crawling, search auditing, and analytics reporting across national web properties.
+*Canadian Institute of Mining, Metallurgy and Petroleum (CIM)* · `Aug 2022 – Present`
+* Engineered **12+ scheduled Python analytics pipelines** and asynchronous crawlers delivering recurring executive dashboards, link-equity audits, and prioritized remediation.
+
+**Administrative Assistant (IT & Operations)**  
+*Camp Laurel South* · `May 2026 – Aug 2026`
+* Served as primary IT liaison, troubleshooting hardware/network issues and maintaining sensitive camper and staff records in CampMinder during peak operations.
 
 **AgTech Intern**  
 *FarNorth Fungi (Anchorage, AK)* · `May 2025 – Aug 2025`
-* Automated environmental sensor data pipelines and local logging hardware for climate-controlled indoor cultivation.
+* Maintained local network infrastructure and IoT data-logging hardware; automated production environmental data pipelines across operational systems.
 
-*Campus Leadership:* Food Pantry Coordinator, Wayne State College (`2025 – Present`) — inventory tracking, scheduling, and distribution logistics.
+**Quantitative Analyst**  
+*Galvani Capital LLC* · `Nov 2019 – May 2025`
+* Developed statistical models and automated trading algorithms assessing market, credit, and portfolio risk under uncertainty.
 
 </td>
 <td width="42%" valign="top">
 
 ### Education
 
-**Wayne State College** `(Expected 2027)`
-* **B.S. in Cybersecurity** · *Minor in Computer Science*
+**Wayne State College** `(Expected 2028)`
+* **B.S., Networking and Cybersecurity**
+* *Minor in Computer Science*
 
 ---
 
 ### Key Honors & Credentials
-* **Peer Reviewer:** AIAgents4Qual Conference (`2026`)
+* **Peer Reviewer:** Conference Peer Reviewer (`2026`) · AIAgents4Qual
 * **Semi-Finalist:** AWS $10,000 AI Ideas Competition
+* **Research:** [`doi.org/10.5281/zenodo.21278301`](https://doi.org/10.5281/zenodo.21278301)
 * **CompTIA:** Security+ & Network+ *(in progress)*
+* **Languages:** English · French *(professional working proficiency)*
 
 <details>
 <summary>Additional certifications</summary>
