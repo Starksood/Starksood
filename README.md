@@ -1,9 +1,9 @@
 <div align="center">
 
 # Sanyam Sood
-### Cybersecurity & Computer Science @ Wayne State College · Open-Source ML & Systems
+### Threat Intelligence Analyst @ FOA Israel · Cybersecurity & CS @ Wayne State College · Open-Source ML & Security
 
-*Working on calibrated refusal in 70B open-weight LLMs, zero-dependency agent memory engines, and production data automation.*
+*Building calibrated 70B open-weight LLMs, air-gapped security & verification tools, zero-dependency agent memory engines, and threat intelligence automation.*
 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-selfembargo-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/selfembargo)
 [![GitHub](https://img.shields.io/badge/GitHub-Starksood-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Starksood)
@@ -13,7 +13,7 @@
 [![Email](https://img.shields.io/badge/Email-snym.sood%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:snym.sood@gmail.com)
 
 **[Research & Open Models](#-research--open-models)** &nbsp;·&nbsp;
-**[Software & Libraries](#-open-source-libraries)** &nbsp;·&nbsp;
+**[Open-Source Libraries](#-open-source-libraries)** &nbsp;·&nbsp;
 **[Production Systems](#-production-systems)** &nbsp;·&nbsp;
 **[Technical Stack](#-technical-stack)** &nbsp;·&nbsp;
 **[Background & Experience](#-experience--education)**
@@ -23,12 +23,13 @@
 ---
 
 ### Overview
-Undergraduate senior in **Cybersecurity** (Minor in Computer Science) at **Wayne State College**, with 4 years of experience maintaining production data and web automation pipelines at CIM. 
+**Threat Intelligence Analyst** at **FOA Israel** (focused on Automation & AI) and undergraduate senior in **Cybersecurity** (Minor in Computer Science) at **Wayne State College**, with 4 years of experience maintaining production data and web automation pipelines at CIM.
 
 My technical work centers on:
-1. **Calibrated Refusal in Open-Weight LLMs:** Fine-tuning 70B+ parameter models to monitor token-level entropy and refuse ungrounded prompts instead of hallucinating.
-2. **Deterministic Agent Memory:** Authoring zero-dependency Python engines that validate agent state transitions and generate append-only Merkle tree receipts for stored facts.
-3. **Applied Cryptography & Data Deletion:** Building verifiable erasure mechanisms using Ed25519 signatures and redactable Merkle proofs.
+1. **AI & Automation for Threat Intelligence:** Applying automation pipelines and local/open-weight AI tooling to accelerate threat intelligence collection, triage, and analysis at FOA Israel.
+2. **Local-First Security & Verification Tooling:** Building air-gapped pentest workbenches (**Yoda**) and byte-verified semantic contradiction engines (**Rani**) that keep sensitive evidence strictly on-device.
+3. **Calibrated Refusal in Open-Weight LLMs:** Fine-tuning 70B+ parameter models to monitor token-level entropy and refuse ungrounded prompts instead of hallucinating.
+4. **Deterministic Agent Memory & Applied Cryptography:** Authoring zero-dependency Python engines with append-only Merkle tree receipts, Ed25519 signatures, and verifiable erasure.
 
 ---
 
@@ -71,6 +72,41 @@ Standard LLMs generate plausible-sounding answers when given false premises or r
 ---
 
 ## 🛠️ Open-Source Libraries
+
+### [Yoda: Air-Gapped Pentest Copilot & Evidence Workbench](https://github.com/Starksood/yoda)
+[![GitHub](https://img.shields.io/badge/GitHub-Starksood%2Fyoda-181717?style=flat-square&logo=github)](https://github.com/Starksood/yoda)
+[![Dependencies](https://img.shields.io/badge/core%20deps-0%20(stdlib%20only)-blue?style=flat-square)]()
+[![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](https://github.com/Starksood/yoda/blob/main/LICENSE)
+
+A **100% local, zero-cloud-leakage security assessment workbench** for pentesters, AppSec engineers, and bug bounty practitioners working under strict NDAs or air-gapped environments. Pairs deterministic protocol/state parsing with an optional local OpenAI-compatible LLM (LM Studio, Ollama, llama.cpp) and optional remote Kali SSH worker.
+
+* **Deterministic Ingestion & TargetGraph:** Parses HAR, Burp XML, OpenAPI, OIDC discovery, `.js.map` sourcemaps, and live `mitmdump` flows offline while locking negative control baselines and collapsing WAF/SPA catch-all noise.
+* **RAM-Only Auth & Two-Actor BOLA Matrix:** Keeps Actor A / Actor B session tokens exclusively in memory (redacted before SQLite write or export) and runs reproducible cross-actor IDOR/BOLA differential checks under strict scope/policy guardrails.
+* **Hash-Chained Audit Ledger & PTES Reports:** Records state in `SQLiteJournal` (`fireweed_next`) and exports Markdown PTES reports bound to exact evidence IDs; includes cyber-range & authorized VDP trajectory collectors for training local specialist models.
+
+```bash
+git clone https://github.com/Starksood/yoda.git && cd yoda && pip install -e .
+```
+
+---
+
+### [Rani: Local *diff* for Meaning](https://github.com/Starksood/rani)
+[![GitHub](https://img.shields.io/badge/GitHub-Starksood%2Frani-181717?style=flat-square&logo=github)](https://github.com/Starksood/rani)
+[![Bench: Open Terms Archive](https://img.shields.io/badge/NLI%20gold%20set-F1%201.0000-brightgreen?style=flat-square)]()
+[![Dependencies](https://img.shields.io/badge/core%20deps-0%20(stdlib%20only)-blue?style=flat-square)]()
+[![License](https://img.shields.io/badge/license-FSL--1.1--ALv2-informational?style=flat-square)](https://github.com/Starksood/rani/blob/main/LICENSE.md)
+
+A **private, local-first contradiction engine** that checks Terms & Conditions, leases, policies, or financial documents against user-defined rules—skipping harmless boilerplate and surfacing only contradicting clauses verbatim with cryptographic receipts. Ships with a CLI, an MCP server (`rani-mcp`), and a zero-cloud localhost browser drop-zone (`rani ui`).
+
+* **Byte-Range Receipts & Clean Dissolution:** Splits documents with exact line numbers, UTF-8 byte offsets, and `SHA-256` hashes (`rani verify` fails with exit code `2` on 1-byte tamper). `dissolve()` wipes plaintext and leaves only a salted `SHA-256` digest.
+* **Two-Stage Contradiction Pipeline:** Stage 1 embedding filter silently drops unrelated clauses (**98.59%** filtered across 9,650 real pairs in a blind 5-document holdout), and Stage 2 applies bidirectional DeBERTa-v3 NLI (`MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli`), scoring both directions and taking the minimum contradiction probability.
+* **Verified Benchmarks:** **13/13** unit & CLI E2E tests passed; **F1 = 1.0000** (`12/12` TP, `0` FP, `12/12` TN, `0` FN) on a 24-clause balanced Open Terms Archive gold set (`5.81s` on Apple Silicon MPS).
+
+```bash
+git clone https://github.com/Starksood/rani.git && cd rani && pip install -e .
+```
+
+---
 
 ### [Fireweed MCP: Deterministic Agent Memory Engine](https://github.com/Starksood/fireweed-mcp)
 [![PyPI](https://img.shields.io/pypi/v/fireweed-mcp?style=flat-square&color=3775A9&logo=pypi&logoColor=white)](https://pypi.org/project/fireweed-mcp/)
@@ -155,13 +191,13 @@ pip install ember-custody
 <td width="50%" valign="top">
 
 ### Machine Learning & Evaluation
-* **Serving & Inference:** `vLLM`, `SGLang`, `transformers`
-* **Fine-Tuning & Formats:** `PEFT / LoRA`, `safetensors`, `Unsloth`
-* **Evaluation & Datasets:** `LightEval`, TruthfulQA, SimpleQA
-* **Hardware Target:** NVIDIA A100-SXM4-80GB (Modal serverless)
+* **Serving & Local Inference:** `vLLM`, `SGLang`, `transformers`, LM Studio, Ollama, `llama.cpp`
+* **Fine-Tuning & NLI:** `PEFT / LoRA`, `safetensors`, `Unsloth`, DeBERTa-v3 cross-encoders
+* **Evaluation & Datasets:** `LightEval`, TruthfulQA, SimpleQA, Open Terms Archive
+* **Hardware Target:** NVIDIA A100-SXM4-80GB (Modal), Apple Silicon (MPS)
 
 ### Backend & Automation
-* **Languages:** Python (3.9–3.13), TypeScript, JavaScript, SQL
+* **Languages:** Python (3.9–3.13), TypeScript, JavaScript, SQL, HTML
 * **Frameworks & Async:** FastAPI, `asyncio`, SQLAlchemy 2.x, Drizzle ORM
 * **Scraping & Crawling:** Playwright, `aiohttp`, BeautifulSoup
 * **Protocols:** Model Context Protocol (MCP), stdio JSON-RPC, REST
@@ -169,13 +205,14 @@ pip install ember-custody
 </td>
 <td width="50%" valign="top">
 
-### Cryptography & Testing
-* **Primitives:** Ed25519, SHA-256 Merkle trees, AES-256-GCM, HMAC
-* **Verification:** Append-only ledgers, redactable receipts, zero-dep pure Python
+### Security, Threat Intel & Cryptography
+* **AppSec & Threat Intel:** Threat intelligence automation, `mitmproxy`, Burp XML, HAR, OpenAPI/OIDC parsing, BOLA/IDOR testing, PTES reporting
+* **Primitives:** Ed25519, SHA-256 Merkle trees, AES-256-GCM, HMAC, salted digests
+* **Verification:** Hash-chained ledgers, redactable receipts, zero-dep pure Python
 * **Testing:** `pytest`, Hypothesis property testing, 1,000+ test suites
 
 ### Databases & Infrastructure
-* **Databases:** PostgreSQL (Neon), Cloudflare D1 (SQLite), Redis
+* **Databases:** PostgreSQL (Neon), SQLite / Cloudflare D1, Redis
 * **Cloud & Edge:** Cloudflare Workers, Modal, Vercel, Docker
 * **CI/CD & Packaging:** GitHub Actions, PyPI Trusted Publishing
 
@@ -192,6 +229,10 @@ pip install ember-custody
 <td width="55%" valign="top">
 
 ### Experience
+
+**Threat Intelligence Analyst (Automation & AI)**  
+*FOA Israel* · `Present`
+* Focus on automating threat intelligence workflows and integrating AI-assisted analysis, collection, and triage pipelines.
 
 **Digital Marketing & Web Optimization Specialist**  
 *Canadian Institute of Mining, Metallurgy and Petroleum (CIM)* · `2022 – Present (4 yrs)`
