@@ -14,6 +14,7 @@ Threat Intel Automation @ FOA Israel · B.S. Networking & Cybersecurity @ Wayne 
 [![PyPI - ember-custody](https://img.shields.io/pypi/v/ember-custody?style=for-the-badge&logo=pypi&logoColor=white&label=ember-custody&color=3775A9)](https://pypi.org/project/ember-custody/)
 [![Email](https://img.shields.io/badge/Email-snym.sood%40gmail.com-0F172A?style=for-the-badge&logo=gmail&logoColor=white)](mailto:snym.sood@gmail.com)
 
+**[IO Investigation Pipeline](#-threat-intelligence--io-investigations)** &nbsp;·&nbsp;
 **[AI Safety & Contradiction](#-ai-safety-refusal--contradiction-systems)** &nbsp;·&nbsp;
 **[Provenance & Custody](#-verifiable-evidence-provenance--agent-custody)** &nbsp;·&nbsp;
 **[Pipelines & Security Tooling](#-production-data-pipelines--applied-security-tooling)** &nbsp;·&nbsp;
@@ -28,10 +29,32 @@ Threat Intel Automation @ FOA Israel · B.S. Networking & Cybersecurity @ Wayne 
 
 Threat Intelligence Analyst (Automation & AI) at **FOA Israel** with 4+ years of production Python data pipeline and quantitative analytics experience, plus open-source work spanning AI safety, verifiable memory, and cryptographic custody. My engineering focuses on **human-in-the-loop triage and escalation workflows**, reproducible benchmarking, and tamper-evident systems that hold up under adversarial input.
 
-1. **Threat Intelligence Automation & Triage:** Engineering automated open-source collection, data enrichment, indicator triage, source validation, and structured risk-assessment workflows at FOA Israel.
-2. **Calibrated Refusal & Adversarial Premise Resistance:** Steering 70B+ open-weight LLMs to abstain on ungrounded prompts instead of fabricating plausible misinformation (**Smolder**).
-3. **High-Precision Contradiction & Policy/Claim Verification:** Two-stage noise filtering and bidirectional cross-encoder NLI with verbatim byte-range receipts (**Rani**).
-4. **Deterministic Agent Memory, Provenance & Verifiable Erasure:** Zero-dependency Python substrates defending against memory poisoning while proving selective deletion (**Fireweed MCP**, **Ember**).
+1. **End-to-End Influence-Op Investigation & Threat Reporting:** Reproducible DuckDB, NetworkX, STIX 2.1, and DISARM pipeline tested on 2.94M disclosed IRA tweets against an external election-tweet control (**io-investigations**).
+2. **Threat Intelligence Automation & Triage:** Engineering automated open-source collection, data enrichment, indicator triage, source validation, and structured risk-assessment workflows at FOA Israel.
+3. **Calibrated Refusal & Adversarial Premise Resistance:** Steering 70B+ open-weight LLMs to abstain on ungrounded prompts instead of fabricating plausible misinformation (**Smolder**).
+4. **High-Precision Contradiction & Policy/Claim Verification:** Two-stage noise filtering and bidirectional cross-encoder NLI with verbatim byte-range receipts (**Rani**).
+5. **Deterministic Agent Memory, Provenance & Verifiable Erasure:** Zero-dependency Python substrates defending against memory poisoning while proving selective deletion (**Fireweed MCP**, **Ember**).
+
+---
+
+## Threat Intelligence & IO Investigations
+
+### [io-investigations: End-to-End Influence-Op Detection, Custody & STIX/DISARM Pipeline](https://github.com/Starksood/io-investigations)
+[![GitHub](https://img.shields.io/badge/GitHub-Starksood%2Fio--investigations-181717?style=flat-square&logo=github)](https://github.com/Starksood/io-investigations)
+[![External Control](https://img.shields.io/badge/control%20FP-0%20%2F%20176%2C723%20posts-047857?style=flat-square)](https://github.com/Starksood/io-investigations/blob/main/report/ASSESSMENT.md)
+[![STIX 2.1](https://img.shields.io/badge/STIX%202.1-27%20objects%20%7C%200%20dangling-1D4ED8?style=flat-square)](https://github.com/Starksood/io-investigations/blob/main/data/processed/verification/stix_bundle.json)
+[![DISARM](https://img.shields.io/badge/DISARM-T0049%20%C2%B7%20T0084%20%C2%B7%20T0042-334155?style=flat-square)](https://github.com/Starksood/io-investigations/blob/main/report/ASSESSMENT.md)
+
+Reproducible end-to-end investigation pipeline integrating public disclosed archives, DuckDB SQL normalization, temporal co-posting graph clustering, live **`fireweed-mcp` (`v0.5.0`)** adjudication, and an unclassified BLUF threat brief.
+
+* **Synchronized Co-Posting & Negative Control:** Across **2,944,815 IRA tweets** (`2,843` actors), a `300s` / `≥5` shared-URL detector surfaced **19,851 edges (`6,982.41` / 1k actors; `709,441` co-post events)** with **99.5% (`19,744 / 19,851`) within-category compartmentalization** — surfacing cliques such as `C010` (`25` `RightTroll` accounts, density `0.9167`, `475,967` co-posts), `C007` (`NOVOSTI*` regional mirroring, density `0.8354`), and `C009` (Syria conflict cluster). Run identically against an external **`SMAPPNYU`** public-interest election control (`176,723` posts, `1,984` hashed actors), it emitted **0 edges (`0.00` / 1k actors)**.
+* **Provenance, Live Adjudication & STIX/DISARM:** Verifies **25/25** EUvsDisinfo claim/debunk byte-offset receipts (`fmp_snapshot.json`), exports **27 validated STIX 2.1 objects** (`0` dangling refs), and runs live `fireweed-mcp` checks (`ADMITTED` grounded claim, `REFUSED (asserts_more_than_evidence)` over-claim, signed `HMAC-SHA256` erasure certificate, plus an honest handle-extraction bug catch on `ControlUser42`).
+* **Report & Limitations:** Read the [BLUF Assessment (`ASSESSMENT.md`)](https://github.com/Starksood/io-investigations/blob/main/report/ASSESSMENT.md), [PDF Brief (`ASSESSMENT.pdf`)](https://github.com/Starksood/io-investigations/blob/main/report/ASSESSMENT.pdf), and [`LIMITATIONS.md`](https://github.com/Starksood/io-investigations/blob/main/report/LIMITATIONS.md) *(OSoMe citizen-level organic control `10.5281/zenodo.14141549` pending approval for v2.0)*.
+
+| Corpus | Posts | Actors | Sync Edges (`300s`, `≥5`) | Edges / 1k Actors | Within-Category |
+| :--- | ---: | ---: | ---: | ---: | :---: |
+| **IRA Archive** (`FiveThirtyEight/Clemson`) | 2,944,815 | 2,843 | **19,851** | **6,982.41** | **99.5%** |
+| **External Control** (`SMAPPNYU` election) | 176,723 | 1,984 *(hashed)* | **0** | **0.00** | N/A |
 
 ---
 
@@ -181,8 +204,8 @@ pip install ember-custody
 <td width="50%" valign="top">
 
 ### Threat Intel, OSINT & Data Pipelines
-* **Languages & Analytics:** Python (`3.9–3.13`), SQL, R, TypeScript, JavaScript, `pandas`
-* **Collection & ETL:** `asyncio`, Playwright, `aiohttp`, BeautifulSoup, REST APIs
+* **Languages & Analytics:** Python (`3.9–3.13`), SQL, DuckDB, R, TypeScript, JavaScript, `pandas`, `NetworkX`
+* **CTI Standards & Collection:** STIX 2.1, DISARM, `asyncio`, Playwright, `aiohttp`, BeautifulSoup, REST APIs
 * **Storage & CI/CD:** PostgreSQL (Neon), Redis, SQLite / Cloudflare D1, Git, GitHub Actions
 
 ### Applied Cryptography, Custody & Protocols
