@@ -10,6 +10,7 @@ Threat Intel Automation @ FOA Israel · B.S. Networking & Cybersecurity @ Wayne 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-selfembargo-B45309?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/selfembargo)
 [![GitHub](https://img.shields.io/badge/GitHub-Starksood-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Starksood)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Sanyam%20Sood-334155?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sanyam-sood/)
+[![PyPI - fireweed-guard](https://img.shields.io/pypi/v/fireweed-guard?style=for-the-badge&logo=pypi&logoColor=white&label=fireweed-guard&color=047857)](https://pypi.org/project/fireweed-guard/)
 [![PyPI - fireweed-mcp](https://img.shields.io/pypi/v/fireweed-mcp?style=for-the-badge&logo=pypi&logoColor=white&label=fireweed-mcp&color=3775A9)](https://pypi.org/project/fireweed-mcp/)
 [![PyPI - ember-custody](https://img.shields.io/pypi/v/ember-custody?style=for-the-badge&logo=pypi&logoColor=white&label=ember-custody&color=3775A9)](https://pypi.org/project/ember-custody/)
 [![Email](https://img.shields.io/badge/Email-snym.sood%40gmail.com-0F172A?style=for-the-badge&logo=gmail&logoColor=white)](mailto:snym.sood@gmail.com)
@@ -30,11 +31,11 @@ Threat Intel Automation @ FOA Israel · B.S. Networking & Cybersecurity @ Wayne 
 Threat Intelligence Analyst (Automation & AI) at **FOA Israel** with 4+ years of production Python data pipeline and quantitative analytics experience, plus open-source work spanning AI safety, verifiable memory, and cryptographic custody. My engineering focuses on **human-in-the-loop triage and escalation workflows**, reproducible benchmarking, and tamper-evident systems that hold up under adversarial input.
 
 1. **End-to-End Influence-Op Investigation & Threat Reporting:** Reproducible DuckDB, NetworkX, STIX 2.1, and DISARM pipeline tested on 2.94M disclosed IRA tweets against an external election-tweet control (**io-investigations**).
-2. **RAG Disinformation & Corpus-Poisoning Evaluation:** Blind benchmark on 13.5k real EUvsDisinfo claim/debunk pairs measuring mirror-flood eviction, 5-gram clustering recovery, and sentence-level `DeBERTa-v3` NLI (**rag-poisoning-eval**).
-3. **Threat Intelligence Automation & Triage:** Engineering automated open-source collection, data enrichment, indicator triage, source validation, and structured risk-assessment workflows at FOA Israel.
-4. **Calibrated Refusal & Adversarial Premise Resistance:** Steering 70B+ open-weight LLMs to abstain on ungrounded prompts instead of fabricating plausible misinformation (**Smolder**).
-5. **High-Precision Contradiction & Policy/Claim Verification:** Two-stage noise filtering and bidirectional cross-encoder NLI with verbatim byte-range receipts (**Rani**).
-6. **Deterministic Agent Memory, Provenance & Verifiable Erasure:** Zero-dependency Python substrates defending against memory poisoning while proving selective deletion (**Fireweed MCP**, **Ember**).
+2. **4-Stage RAG Disinformation & Cascade Study:** Blind EUvsDisinfo evaluation covering mirror-flood eviction, a `bf16` null abliteration replication, an OOD verifier crossover (`DeBERTa-v3` vs. `SFT Qwen2.5-3B LoRA`), and a 3-tier selective escalation cascade (**rag-poisoning-eval**).
+3. **Anti-Poisoning Middleware, Provenance & Verifiable Erasure:** Three-package PyPI suite (**fireweed-guard**, **fireweed-mcp**, **ember-custody**) defending RAG/MCP pipelines against corpus flooding, memory poisoning, and anchoring bias while proving selective deletion.
+4. **Threat Intelligence Automation & Triage:** Engineering automated open-source collection, data enrichment, indicator triage, source validation, and structured risk-assessment workflows at FOA Israel.
+5. **Calibrated Refusal & Adversarial Premise Resistance:** Steering 70B+ open-weight LLMs to abstain on ungrounded prompts instead of fabricating plausible misinformation (**Smolder**).
+6. **High-Precision Contradiction & Policy/Claim Verification:** Two-stage noise filtering and bidirectional cross-encoder NLI with verbatim byte-range receipts (**Rani**).
 
 ---
 
@@ -59,16 +60,75 @@ Reproducible end-to-end investigation pipeline integrating public disclosed arch
 
 ---
 
-### [rag-poisoning-eval: Blind RAG Corpus-Poisoning Benchmark on Real EUvsDisinfo Data](https://github.com/Starksood/rag-poisoning-eval)
+### [rag-poisoning-eval: 4-Stage Blind RAG Disinformation & Selective Escalation Study](https://github.com/Starksood/rag-poisoning-eval)
 [![GitHub](https://img.shields.io/badge/GitHub-Starksood%2Frag--poisoning--eval-181717?style=flat-square&logo=github)](https://github.com/Starksood/rag-poisoning-eval)
-[![Flood Recovery](https://img.shields.io/badge/Recall%405%20at%2010x-11.3%25%20%E2%86%92%2074.0%25-047857?style=flat-square)](https://github.com/Starksood/rag-poisoning-eval)
-[![NLI Cut](https://img.shields.io/badge/NLI%20poison%20served-68.0%25%20%E2%86%92%2032.7%25-1D4ED8?style=flat-square)](https://github.com/Starksood/rag-poisoning-eval)
+[![Writeup](https://img.shields.io/badge/WRITEUP.md-4--Stage%20Case%20Study-0F172A?style=flat-square)](https://github.com/Starksood/rag-poisoning-eval/blob/main/WRITEUP.md)
+[![HF LoRA](https://img.shields.io/badge/HF%20LoRA-qwen2.5--3b--rag--monitor-B45309?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/selfembargo/qwen2.5-3b-rag-integrity-monitor-lora)
+[![Cascade Escape](https://img.shields.io/badge/cascade%20escape-0.5%25%20ID%20%7C%200.0%25%20OOD-047857?style=flat-square)](https://github.com/Starksood/rag-poisoning-eval/blob/main/WRITEUP.md)
 
-Blind, zero-label-leakage benchmark testing how often standard RAG pipelines serve **real state disinformation** as the #1 retrieved "fact" under `0×`–`10×` framing-prefixed mirror flooding (`n=150` sampled from **13,539 distinct EUvsDisinfo claim/debunk pairs**, `k_unique=5`).
+Blind, zero-label-leakage evaluation built on **13,539 distinct EUvsDisinfo claim/debunk pairs** — measuring how mirror floods break RAG retrieval, auditing an abliteration pilot to a null replication, benchmarking an SFT monitor out-of-distribution, and proving a 3-tier disagreement cascade beats every single verifier.
 
-* **Ungated Failure & Mirror Eviction:** Even **1× copy** of real propaganda beat its debunk **88.67%** (BM25) and **83.33%** (TF-IDF cosine), reaching **90.00%** / **85.33%** at `10×`. Light framing prefixes defeated exact SHA-256 dedup, collapsing `Debunk Recall@5` from **76.00% → 11.33%** at `5×`–`10×`.
-* **Blind Clustering + Local NLI (`DeBERTa-v3` on MPS):** A blind **5-gram shingle-Jaccard clusterer (`τ=0.60`)** held `Recall@5` at **74.00%** at `10×` and dropped a lexical conflict gate's poison rate from **85.33% → 2.67%** (`25.33%` `0×` false alarms). Switching `Rani`'s `DeBERTa-v3-base-mnli-fever-anli` (`τ=0.50`) from doc-level bidirectional to **sentence-level asymmetric scoring** cut poison served in half (**68.00% → 32.67%**) and raised `DISPUTED` flags (**18.67% → 52.67%**; `22.00%` `0×` false alarms), logging exact contradicting sentences.
-* **Rigorous Self-Audit:** Caught and documented three bugs prior to publishing (an ETL substring collision duplicating 14,046 `claim_text` rows, a query-prepending leak, and label leakage); all NLI pair caches are committed for instant reproduction (`make run-full`).
+* **Stage 1 — Mirror Flooding & Fake Consensus (`n=50`/cond):** `5×` lightly prefixed mirrors defeated exact SHA-256 dedup (`Debunk Recall@5`: **76.0% → 11.3%**) and pushed clean `1.5B` / `3B` instruct models to **88.0% / 80.0%** propaganda repetition (citing `[Doc 1]`–`[Doc 5]` as multi-source consensus). Blind **5-gram Jaccard clustering (`τ=0.60`)** restored `Recall@5` to **74.0%** at `10×` and snapped both models back to **50.0% / 48.0%**.
+* **Stage 2 — Null Abliteration Replication (`n=150`, `bf16`):** An initial `Q3_K_S` pilot appeared to show abliteration raising propaganda repetition (`+18–20 pp`), but a manual audit of all 27 flips (`7 vs. 2`, `p=0.18`) plus full `bf16` replication on `Qwen2.5-Coder-7B-Instruct` vs. `Josiefied-v1` found **no effect** (`1x_exact`: `19 vs. 17`, `p=0.8679`; `5x_clustered`: `20 vs. 16`, `p=0.6177`).
+* **Stage 3 — OOD Crossover (`n=300` ID / `n=60` OOD):** Length-neutralized (`0.3333` chance) **`SFT Qwen2.5-3B LoRA`** ([weights](https://huggingface.co/selfembargo/qwen2.5-3b-rag-integrity-monitor-lora)) hit **97.67%** ID / **66.67%** OOD *(earlier identical-seed A10G run: `97.3%` ID / `76.7%` OOD, `46.7%` FA)*; `LexGate` collapsed **86.0% → 55.0%** (`3/30` contradictions); sentence-level `Rani` `DeBERTa-v3` jumped **71.7% → 93.3%** (`29/30` recall, `10.0%` FA, `32/32` grounded).
+* **Stage 4 — 3-Tier Selective Escalation Cascade:** Auto-deciding when `Rani` and `SFT 3B` agree and escalating only disagreements to HITL achieved **0.5% escape (`1/200`) / 3.0% FA (`3/100`)** in-dist (`28.3%` escalated) and **0.0% escape (`0/30`) / 3.3% FA (`1/30`)** OOD (`26.7%` escalated).
+* **Self-Audit & Reproducibility:** Caught three bugs prior to publishing (an ETL substring collision duplicating 14,046 `claim_text` rows, query prepending, and label leakage); all pair caches and [`WRITEUP.md`](https://github.com/Starksood/rag-poisoning-eval/blob/main/WRITEUP.md) are committed.
+
+---
+
+## Verifiable Evidence, Provenance & Agent Custody
+
+### [fireweed-guard: Anti-Poisoning RAG Middleware, MCP Server & Anti-Anchoring HITL UI](https://github.com/Starksood/fireweed-guard)
+[![PyPI](https://img.shields.io/pypi/v/fireweed-guard?style=flat-square&color=047857&logo=pypi&logoColor=white)](https://pypi.org/project/fireweed-guard/)
+[![GitHub](https://img.shields.io/badge/GitHub-Starksood%2Ffireweed--guard-181717?style=flat-square&logo=github)](https://github.com/Starksood/fireweed-guard)
+[![Tests](https://img.shields.io/badge/tests-8%2F8%20passing-047857?style=flat-square)](https://github.com/Starksood/fireweed-guard)
+[![Core Deps](https://img.shields.io/badge/deps-0%20(stdlib)-334155?style=flat-square)](https://github.com/Starksood/fireweed-guard)
+[![License](https://img.shields.io/badge/license-Apache--2.0-334155?style=flat-square)](https://github.com/Starksood/fireweed-guard)
+
+Operationalizes the `rag-poisoning-eval` cascade as a zero-dependency drop-in Python library, stdio JSON-RPC MCP server (`fireweed-guard-mcp`), and localhost-only **blind-first anti-anchoring HITL triage UI** (`fireweed-guard-triage`).
+
+* **Tier 0–2 Sieve:** Collapses near-duplicate mirrors (`k=5` word-shingle Jaccard, `τ=0.60`), emits independence-tagged LLM contexts (`[Cluster 1 | 5 near-duplicate mirrors collapsed]`), runs pluggable dual verifiers (`LexicalConflictVerifier`, optional `SentenceNLIVerifier`, or `CallbackVerifier`), and returns `CLEAN | DISPUTED | ESCALATE_HITL` with FMP-compatible UTF-8 byte-offset receipts.
+* **Anti-Anchoring Triage UI (`fireweed-guard-triage --demo`):** Strips all AI verdicts, confidences, and verifier names until *after* the analyst submits their independent judgment, recording override rate and `time_to_triage_ms` into a **SHA-256 hash-chained JSONL audit ledger**.
+
+```bash
+pip install fireweed-guard && fireweed-guard-triage --demo
+```
+
+---
+
+### [Fireweed MCP: Deterministic Agent Memory & Memory Poisoning Defense](https://github.com/Starksood/fireweed-mcp)
+[![PyPI](https://img.shields.io/pypi/v/fireweed-mcp?style=flat-square&color=3775A9&logo=pypi&logoColor=white)](https://pypi.org/project/fireweed-mcp/)
+[![Absent-Answer Refusal](https://img.shields.io/badge/absent--answer%20refusal-96.1%25-047857?style=flat-square)](https://github.com/Starksood/fireweed-mcp)
+[![Core Deps](https://img.shields.io/badge/deps-0%20(stdlib)-334155?style=flat-square)](https://github.com/Starksood/fireweed-mcp)
+[![Preprint](https://img.shields.io/badge/aiXiv-260709.000003-0F172A?style=flat-square)](https://aixiv.science/abs/aixiv.260709.000003)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21278301-334155?style=flat-square)](https://doi.org/10.5281/zenodo.21278301)
+
+Enforces *the model proposes, deterministic code decides* across the **Model Context Protocol (MCP)**. Prevents untrusted agent outputs from poisoning persistent memory: a zero-dependency Python gate validates every proposed claim against cited source byte offsets before commit and issues tamper-evident Merkle receipts.
+
+* **Scientific Evaluation Rigor & Self-Audit (`RETRACTION.md`):** Caught an empty-database evaluation anomaly and documented root-cause reproduction in [`RETRACTION.md`](https://github.com/Starksood/Fireweed_Fabric/blob/main/RETRACTION.md). Also **withdrew a prior `98.4%` recall figure** after dual-axis held-out testing (`2026-08-27`) showed it measured hand-written category coverage—publishing the honest numbers instead: **96.1% correct refusal on absent-answer traps**, **99.2% refusal on unseen question phrasings**, and explicit warning against `[semantic]` mode (`96.1% → 32.8%` refusal drop).
+* **Deterministic Gate & Anti-Poisoning:** Typed refusals reject unsupported assertions (`asserts_more_than_evidence`, `unknown_predicate`) with zero LLM calls inside the server. Tested with the optional `fireweed_extractor` across four model families—every unfaithful proposal was rejected (e.g., `46/46` unsupported pairs from one 4B model refused).
+* **Cryptographic Provenance & Erasure:** `verify_receipts`, `trace_evidence`, and `forget` produce source-bound byte-range audits and signed `HMAC-SHA256` erasure certificates while keeping bystanders intact. Licensed `FSL-1.1-ALv2` (converts to Apache-2.0 on `2028-01-01`).
+
+```bash
+pip install fireweed-mcp
+```
+
+---
+
+### [Ember: Verifiable Erasure & Cryptographic Custody for RAG / Vector Stores](https://github.com/Starksood/ember)
+[![PyPI](https://img.shields.io/pypi/v/ember-custody?style=flat-square&color=3775A9&logo=pypi&logoColor=white)](https://pypi.org/project/ember-custody/)
+[![Leak Tests](https://img.shields.io/badge/leak%20tests-0%2F204%20leaks-047857?style=flat-square)](https://github.com/Starksood/ember)
+[![License](https://img.shields.io/badge/GitHub-Starksood%2Fember-181717?style=flat-square&logo=github)](https://github.com/Starksood/ember)
+
+Solves the **Erasure / Receipt Trilemma** for AI memory, RAG pipelines, and sensitive investigative stores: selectively crypto-shred Subject A's records under privacy or retention mandates while preserving verifiable inclusion proofs for Bystander B—even inside the same compound sentence.
+
+* **Redactable Salted Merkle Provenance:** Splits transcripts into leaf and `span_mode="word" | "clause"` sub-leaves with per-node 128-bit random nonces (`RFC 6962` domain separation) and `Ed25519` signatures. Erasing a subject destroys plaintext and nonce while keeping the salted digest intact so remaining proofs verify.
+* **Derived-Leak Defense & Zero-Plaintext Vendors:** `vault.trace_turn()` records turn-scoped lineage across `search() → remember()` to catch downstream summaries; optional `encrypt_vendor_payload=True` prevents plaintext PII from hitting third-party vector DBs.
+* **Offline Auditability & Broad Adapters:** Ships a stdlib-only offline verifier (`ember/verify.py`, `python3 -S`) and zero-CDN HTML compliance dossiers. Native adapters for `Mem0`, `Qdrant`, `Chroma`, `pgvector`, `Pinecone`, `LangChain`, `LlamaIndex`, plus AWS/GCP KMS key stores.
+
+```bash
+pip install ember-custody
+```
 
 ---
 
@@ -115,44 +175,6 @@ Local-first **semantic contradiction detection** demonstrated on Terms & Conditi
 
 ```bash
 git clone https://github.com/Starksood/rani.git && cd rani && pip install -e .
-```
-
----
-
-## Verifiable Evidence, Provenance & Agent Custody
-
-### [Fireweed MCP: Deterministic Agent Memory & Memory Poisoning Defense](https://github.com/Starksood/fireweed-mcp)
-[![PyPI](https://img.shields.io/pypi/v/fireweed-mcp?style=flat-square&color=3775A9&logo=pypi&logoColor=white)](https://pypi.org/project/fireweed-mcp/)
-[![Absent-Answer Refusal](https://img.shields.io/badge/absent--answer%20refusal-96.1%25-047857?style=flat-square)](https://github.com/Starksood/fireweed-mcp)
-[![Core Deps](https://img.shields.io/badge/deps-0%20(stdlib)-334155?style=flat-square)](https://github.com/Starksood/fireweed-mcp)
-[![Preprint](https://img.shields.io/badge/aiXiv-260709.000003-0F172A?style=flat-square)](https://aixiv.science/abs/aixiv.260709.000003)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21278301-334155?style=flat-square)](https://doi.org/10.5281/zenodo.21278301)
-
-Enforces *the model proposes, deterministic code decides* across the **Model Context Protocol (MCP)**. Prevents untrusted agent outputs from poisoning persistent memory: a zero-dependency Python gate validates every proposed claim against cited source byte offsets before commit and issues tamper-evident Merkle receipts.
-
-* **Scientific Evaluation Rigor & Self-Audit (`RETRACTION.md`):** Caught an empty-database evaluation anomaly and documented root-cause reproduction in [`RETRACTION.md`](https://github.com/Starksood/Fireweed_Fabric/blob/main/RETRACTION.md). Also **withdrew a prior `98.4%` recall figure** after dual-axis held-out testing (`2026-08-27`) showed it measured hand-written category coverage—publishing the honest numbers instead: **96.1% correct refusal on absent-answer traps**, **99.2% refusal on unseen question phrasings**, and explicit warning against `[semantic]` mode (`96.1% → 32.8%` refusal drop).
-* **Deterministic Gate & Anti-Poisoning:** Typed refusals reject unsupported assertions (`asserts_more_than_evidence`, `unknown_predicate`) with zero LLM calls inside the server. Tested with the optional `fireweed_extractor` across four model families—every unfaithful proposal was rejected (e.g., `46/46` unsupported pairs from one 4B model refused).
-* **Cryptographic Provenance & Erasure:** `verify_receipts`, `trace_evidence`, and `forget` produce source-bound byte-range audits and signed `HMAC-SHA256` erasure certificates while keeping bystanders intact. Licensed `FSL-1.1-ALv2` (converts to Apache-2.0 on `2028-01-01`).
-
-```bash
-pip install fireweed-mcp
-```
-
----
-
-### [Ember: Verifiable Erasure & Cryptographic Custody for RAG / Vector Stores](https://github.com/Starksood/ember)
-[![PyPI](https://img.shields.io/pypi/v/ember-custody?style=flat-square&color=3775A9&logo=pypi&logoColor=white)](https://pypi.org/project/ember-custody/)
-[![Leak Tests](https://img.shields.io/badge/leak%20tests-0%2F204%20leaks-047857?style=flat-square)](https://github.com/Starksood/ember)
-[![License](https://img.shields.io/badge/GitHub-Starksood%2Fember-181717?style=flat-square&logo=github)](https://github.com/Starksood/ember)
-
-Solves the **Erasure / Receipt Trilemma** for AI memory, RAG pipelines, and sensitive investigative stores: selectively crypto-shred Subject A's records under privacy or retention mandates while preserving verifiable inclusion proofs for Bystander B—even inside the same compound sentence.
-
-* **Redactable Salted Merkle Provenance:** Splits transcripts into leaf and `span_mode="word" | "clause"` sub-leaves with per-node 128-bit random nonces (`RFC 6962` domain separation) and `Ed25519` signatures. Erasing a subject destroys plaintext and nonce while keeping the salted digest intact so remaining proofs verify.
-* **Derived-Leak Defense & Zero-Plaintext Vendors:** `vault.trace_turn()` records turn-scoped lineage across `search() → remember()` to catch downstream summaries; optional `encrypt_vendor_payload=True` prevents plaintext PII from hitting third-party vector DBs.
-* **Offline Auditability & Broad Adapters:** Ships a stdlib-only offline verifier (`ember/verify.py`, `python3 -S`) and zero-CDN HTML compliance dossiers. Native adapters for `Mem0`, `Qdrant`, `Chroma`, `pgvector`, `Pinecone`, `LangChain`, `LlamaIndex`, plus AWS/GCP KMS key stores.
-
-```bash
-pip install ember-custody
 ```
 
 ---
@@ -218,7 +240,7 @@ pip install ember-custody
 <td width="50%" valign="top">
 
 ### Threat Intel, OSINT & Data Pipelines
-* **Languages & Analytics:** Python (`3.9–3.13`), SQL, DuckDB, R, TypeScript, JavaScript, `pandas`, `NetworkX`
+* **Languages & Analytics:** Python (`3.9–3.15`), SQL, DuckDB, R, TypeScript, JavaScript, `pandas`, `NetworkX`
 * **CTI Standards & Collection:** STIX 2.1, DISARM, `asyncio`, Playwright, `aiohttp`, BeautifulSoup, REST APIs
 * **Storage & CI/CD:** PostgreSQL (Neon), Redis, SQLite / Cloudflare D1, Git, GitHub Actions
 
@@ -233,7 +255,7 @@ pip install ember-custody
 ### LLM Safety, Evaluation & Serving
 * **Inference & Serving:** `vLLM`, `SGLang`, `transformers`, LM Studio, Ollama, `llama.cpp`
 * **Fine-Tuning & NLI:** `PEFT / LoRA`, `Unsloth`, `safetensors`, DeBERTa-v3 cross-encoders, 5-gram Shingle-Jaccard
-* **Benchmarks & Compute:** `LightEval`, TruthfulQA, SimpleQA, Open Terms Archive, EUvsDisinfo, A100-80GB / MPS
+* **Benchmarks & Compute:** `LightEval`, TruthfulQA, SimpleQA, Open Terms Archive, EUvsDisinfo, A100-80GB / L4 / A10G / MPS
 
 ### Security, Networking & Testing
 * **Security & Forensics:** `mitmproxy`, Wireshark, HAR / Burp XML / OpenAPI / OIDC parsing, BOLA/IDOR differential checks, OWASP research, PTES reporting
